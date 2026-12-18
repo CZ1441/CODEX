@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#eef8e8">
+  <title>单词星球 · PEP三年级英语</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="backBtn" aria-label="返回" hidden>‹</button>
+      <div class="brand"><span class="brand-dot">W</span><span><b>单词星球</b><small>PEP 三年级英语</small></span></div>
+      <div class="score-pill" aria-label="积分"><span>★</span><b id="pointsValue">128</b></div>
+    </header>
+
+    <main>
+      <section class="screen active" id="homeScreen">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow">今日学习 · 8 分钟</span><h1>嗨，小小探险家！</h1><p>今天也来收集单词星星吧</p></div>
+          <div class="planet" aria-hidden="true"><span>ABC</span><i></i></div>
+        </div>
+        <div class="streak-card"><div class="streak-title"><span>🔥 已连续学习 <b id="studyDays">5</b> 天</span><small>本周目标 5/7</small></div><div class="week" id="weekRow"></div></div>
+        <div class="section-title"><h2>选择章节</h2><button class="text-btn" data-go="mistakes">错题本 <span id="mistakeBadge">0</span></button></div>
+        <div class="unit-list" id="unitList"></div>
+        <div class="parent-entry"><span>🛡️</span><div><b>家长守护</b><small>学习时长与防沉迷设置</small></div><button class="outline-btn" id="parentBtn">设置</button></div>
+      </section>
+
+      <section class="screen" id="levelScreen">
+        <div class="page-heading"><span class="eyebrow" id="levelUnitLabel">UNIT 1</span><h1 id="levelTitle">Hello!</h1><p>选择难度，开始闯关</p></div>
+        <div class="difficulty" id="difficultyList">
+          <button class="difficulty-card selected" data-difficulty="easy"><span class="diff-icon">🌱</span><span><b>轻松模式</b><small>3 组单词 · 适合初次学习</small></span><i>✓</i></button>
+          <button class="difficulty-card" data-difficulty="normal"><span class="diff-icon">🚀</span><span><b>挑战模式</b><small>4 组单词 · 卡片更多</small></span><i>✓</i></button>
+          <button class="difficulty-card" data-difficulty="hard"><span class="diff-icon">🏆</span><span><b>达人模式</b><small>5 组单词 · 限时挑战</small></span><i>✓</i></button>
+        </div>
+        <button class="primary-btn" id="startGameBtn">开始闯关 <span>→</span></button>
+        <div class="tip-card">🔊 点击单词旁的小喇叭，可以听标准发音</div>
+      </section>
+
+      <section class="screen" id="gameScreen">
+        <div class="game-head"><div><small id="gameUnit">Unit 1 · Hello!</small><b>找到英文和中文伙伴</b></div><div class="timer" id="timer">02:00</div></div>
+        <div class="progress-track"><i id="gameProgress"></i></div>
+        <div class="combo" id="combo">COMBO ×2</div>
+        <div class="board" id="gameBoard"></div>
+        <div class="game-foot"><span>已配对 <b id="matchedCount">0</b>/<b id="totalCount">3</b></span><button class="sound-toggle active" id="soundToggle">🔊 发音开启</button></div>
+      </section>
+
+      <section class="screen" id="resultScreen">
+        <div class="result-hero"><div class="trophy">🏆</div><span class="eyebrow">闯关完成</span><h1 id="resultTitle">太棒啦！</h1><p id="resultText">所有单词都找到伙伴了</p></div>
+        <div class="result-score"><div><span>★</span><b id="earnedPoints">+30</b><small>获得积分</small></div><div><span>🔥</span><b id="maxCombo">3</b><small>最高连击</small></div><div><span>⏱</span><b id="timeUsed">0:24</b><small>用时</small></div></div>
+        <button class="primary-btn" id="nextLevelBtn">继续下一关 <span>→</span></button>
+        <button class="ghost-btn" id="homeBtn">返回章节</button>
+      </section>
+
+      <section class="screen" id="mistakesScreen">
+        <div class="page-heading"><span class="eyebrow">SMART REVIEW</span><h1>错题本</h1><p>把不熟悉的单词再练一遍</p></div>
+        <div class="review-summary"><span>📖</span><div><b id="mistakeCount">0 个待复习</b><small>掌握后会自动移出错题本</small></div></div>
+        <div class="mistake-list" id="mistakeList"></div>
+        <button class="primary-btn" id="reviewBtn">开始复习</button>
+      </section>
+
+      <section class="screen" id="shopScreen">
+        <div class="page-heading"><span class="eyebrow">STAR SHOP</span><h1>星星兑换站</h1><p>认真学习，兑换可爱奖励</p></div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="active" data-go="home"><span>⌂</span>学习</button><button data-go="mistakes"><span>▤</span>错题</button><button data-go="shop"><span>★</span>兑换</button>
+    </nav>
+  </div>
+
+  <div class="modal" id="parentModal" aria-hidden="true"><div class="modal-card"><button class="modal-close" data-close>×</button><div class="lock-icon">🔒</div><h2>家长验证</h2><p>请输入屏幕上的算式答案</p><div class="math-question" id="mathQuestion">8 + 5 = ?</div><input id="parentAnswer" inputmode="numeric" maxlength="2" placeholder="输入答案"><button class="primary-btn" id="verifyParent">确认</button><small class="error" id="parentError"></small></div></div>
+  <div class="modal" id="settingsModal" aria-hidden="true"><div class="modal-card settings"><button class="modal-close" data-close>×</button><h2>家长守护设置</h2><label>每日学习时长 <b id="limitLabel">20 分钟</b><input type="range" id="timeLimit" min="10" max="60" step="5" value="20"></label><label class="switch-row">到时自动锁定 <input type="checkbox" id="autoLock" checked><i></i></label><label class="switch-row">学习提醒音 <input type="checkbox" id="reminderSound" checked><i></i></label><button class="primary-btn" id="saveSettings">保存设置</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
